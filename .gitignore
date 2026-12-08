@@ -1,0 +1,9 @@
+/target
+*.db
+*.db-wal
+*.db-shm
+/findings
+/bundles
+/artifacts
+.DS_Store
+crates/redzone-core/tests/fixtures/work/

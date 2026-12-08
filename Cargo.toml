@@ -1,0 +1,53 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/redzone",
+    "crates/redzone-core",
+    "crates/redzone-triage",
+    "crates/redzone-report",
+    "crates/redzone-fuzz",
+    "crates/redzone-monitor",
+    "crates/redzone-tui",
+    "crates/redzone-dashboard",
+    "crates/redzone-ingest",
+    "crates/redzone-build",
+    "crates/redzone-surface",
+    "crates/redzone-harness",
+    "crates/redzone-llm",
+    "crates/redzone-autopsy",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT"
+authors = ["Merlucio"]
+description = "REDZONE — keyless, coverage-guided C/C++ fuzzing pipeline and exploitability autopsy"
+
+[workspace.dependencies]
+axum = "0.8"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+clang = { version = "2.0.0", features = ["clang_10_0", "runtime"] }
+clap = { version = "4", features = ["derive"] }
+libcasr = { version = "=2.13.1", default-features = false }
+object = { version = "0.40", default-features = false, features = ["read_core", "elf", "std"] }
+ratatui = "0.30"
+rusqlite = { version = "0.40", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+signal-hook = { version = "0.4", default-features = false }
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros", "signal"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+expect_used = "deny"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+unwrap_used = "deny"
