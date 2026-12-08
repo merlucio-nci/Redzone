@@ -1,0 +1,36 @@
+[package]
+name = "redzone"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description.workspace = true
+autobins = false
+
+[[bin]]
+name = "redzone"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+redzone-core = { path = "../redzone-core" }
+redzone-build = { path = "../redzone-build" }
+redzone-autopsy = { path = "../redzone-autopsy" }
+redzone-dashboard = { path = "../redzone-dashboard" }
+redzone-fuzz = { path = "../redzone-fuzz" }
+redzone-harness = { path = "../redzone-harness" }
+redzone-ingest = { path = "../redzone-ingest" }
+redzone-llm = { path = "../redzone-llm" }
+redzone-monitor = { path = "../redzone-monitor" }
+redzone-report = { path = "../redzone-report" }
+redzone-surface = { path = "../redzone-surface" }
+redzone-tui = { path = "../redzone-tui" }
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
