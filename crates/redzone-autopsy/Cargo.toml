@@ -1,0 +1,21 @@
+[package]
+name = "redzone-autopsy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description.workspace = true
+
+[dependencies]
+redzone-core = { path = "../redzone-core" }
+redzone-fuzz = { path = "../redzone-fuzz" }
+redzone-triage = { path = "../redzone-triage" }
+object.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile = "3"
+thiserror.workspace = true
+
+[lints]
+workspace = true
