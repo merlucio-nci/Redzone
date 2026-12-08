@@ -1,0 +1,22 @@
+[package]
+name = "redzone-monitor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description.workspace = true
+
+[dependencies]
+redzone-autopsy = { path = "../redzone-autopsy" }
+redzone-core = { path = "../redzone-core" }
+redzone-fuzz = { path = "../redzone-fuzz" }
+redzone-triage = { path = "../redzone-triage" }
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
