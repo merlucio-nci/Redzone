@@ -1,0 +1,7 @@
+target/
+.git/
+work/
+*.db
+findings/
+minimized/
+bundles/
