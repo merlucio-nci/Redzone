@@ -1,0 +1,39 @@
+name: diff-fuzz
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  diff-fuzz:
+    runs-on: ubuntu-24.04
+    env:
+      AFL_SKIP_CPUFREQ: "1"
+      AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build the container
+        run: docker build -t redzone .
+      - name: Seed corpus
+        run: mkdir -p seeds && printf 'A' > seeds/seed
+      - name: Diff-guided fuzzing
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work redzone diff-fuzz /work \
+            --range "origin/${{ github.base_ref }}..HEAD" \
+            --work /work/diff-work \
+            --seeds /work/seeds \
+            --duration 60 \
+            --instances 2 \
+            --max-targets 3 \
+            --sarif /work/redzone.sarif
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: redzone.sarif
