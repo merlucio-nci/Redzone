@@ -1,0 +1,18 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==564728==ERROR: AddressSanitizer: SEGV on unknown address 0x000000001234 (pc 0x55fda1dd48ca bp 0x7ffd23ea70f0 sp 0x7ffd23ea70d0 T0)
+==564728==The signal is caused by a WRITE memory access.
+    #0 0x55fda1dd48ca in unsymbolized_crash (/tmp/redzone-fixtures/unsymbolized+0x10d8ca) (BuildId: 2ea450c6fe9953e8a80ceb84f2b672ed5d2a606a)
+    #1 0x55fda1dd48f3 in main (/tmp/redzone-fixtures/unsymbolized+0x10d8f3) (BuildId: 2ea450c6fe9953e8a80ceb84f2b672ed5d2a606a)
+    #2 0x7f6e326f3ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #3 0x7f6e326f3d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x55fda1cf3350 in _start (/tmp/redzone-fixtures/unsymbolized+0x2c350) (BuildId: 2ea450c6fe9953e8a80ceb84f2b672ed5d2a606a)
+
+==564728==Register values:
+rax = 0x0000000000001234  rbx = 0x00007ffd23ea7228  rcx = 0x000055fda1e0c5c8  rdx = 0x00007ffd23ea7238  
+rdi = 0x0000000000000001  rsi = 0x00007ffd23ea7228  rbp = 0x00007ffd23ea70f0  rsp = 0x00007ffd23ea70d0  
+ r8 = 0x0000000000000000   r9 = 0x00007f6e32a1caa0  r10 = 0x0000000000000008  r11 = 0x000000000000000f  
+r12 = 0x0000000000000000  r13 = 0x00007ffd23ea7238  r14 = 0x00007f6e32a4d000  r15 = 0x000055fda1e0c5c8  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/tmp/redzone-fixtures/unsymbolized+0x10d8ca) (BuildId: 2ea450c6fe9953e8a80ceb84f2b672ed5d2a606a) in unsymbolized_crash
+==564728==ABORTING

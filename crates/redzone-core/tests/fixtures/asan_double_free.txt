@@ -1,0 +1,23 @@
+=================================================================
+==564707==ERROR: AddressSanitizer: attempting double-free on 0x503000000040 in thread T0:
+    #0 0x55d2dd9b9eea in free (/tmp/redzone-fixtures/asan_double_free+0xcbeea) (BuildId: 88ecd7e8a2d2b9a3e79e4c498474ea4a2fb0a21f)
+    #1 0x55d2dd9fb89d in double_free_bug /tmp/redzone-fixtures/asan_double_free.c:5:5
+    #2 0x55d2dd9fb8ec in main /tmp/redzone-fixtures/asan_double_free.c:13:5
+    #3 0x7f4fad258ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x7f4fad258d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #5 0x55d2dd91a350 in _start (/tmp/redzone-fixtures/asan_double_free+0x2c350) (BuildId: 88ecd7e8a2d2b9a3e79e4c498474ea4a2fb0a21f)
+
+0x503000000040 is located 0 bytes inside of 32-byte region [0x503000000040,0x503000000060)
+freed by thread T0 here:
+    #0 0x55d2dd9b9eea in free (/tmp/redzone-fixtures/asan_double_free+0xcbeea) (BuildId: 88ecd7e8a2d2b9a3e79e4c498474ea4a2fb0a21f)
+    #1 0x55d2dd9fb894 in double_free_bug /tmp/redzone-fixtures/asan_double_free.c:4:5
+    #2 0x55d2dd9fb8ec in main /tmp/redzone-fixtures/asan_double_free.c:13:5
+    #3 0x7f4fad258ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+previously allocated by thread T0 here:
+    #0 0x55d2dd9ba183 in malloc (/tmp/redzone-fixtures/asan_double_free+0xcc183) (BuildId: 88ecd7e8a2d2b9a3e79e4c498474ea4a2fb0a21f)
+    #1 0x55d2dd9fb8c8 in main /tmp/redzone-fixtures/asan_double_free.c:9:15
+    #2 0x7f4fad258ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+SUMMARY: AddressSanitizer: double-free (/tmp/redzone-fixtures/asan_double_free+0xcbeea) (BuildId: 88ecd7e8a2d2b9a3e79e4c498474ea4a2fb0a21f) in free
+==564707==ABORTING

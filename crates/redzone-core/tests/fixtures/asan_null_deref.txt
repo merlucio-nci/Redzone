@@ -1,0 +1,19 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==564712==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x55ae265938c5 bp 0x7ffe80719480 sp 0x7ffe80719460 T0)
+==564712==The signal is caused by a READ memory access.
+==564712==Hint: address points to the zero page.
+    #0 0x55ae265938c5 in null_deref /tmp/redzone-fixtures/asan_null_deref.c:2:12
+    #1 0x55ae265938e7 in main /tmp/redzone-fixtures/asan_null_deref.c:6:12
+    #2 0x7fe356777ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #3 0x7fe356777d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x55ae264b2350 in _start (/tmp/redzone-fixtures/asan_null_deref+0x2c350) (BuildId: 29e60032a6378364cbf8eb56076a3dd858f10d95)
+
+==564712==Register values:
+rax = 0x0000000000000000  rbx = 0x00007ffe807195b8  rcx = 0x000055ae265cb5c8  rdx = 0x00007ffe807195c8  
+rdi = 0x0000000000000000  rsi = 0x00007ffe807195b8  rbp = 0x00007ffe80719480  rsp = 0x00007ffe80719460  
+ r8 = 0x0000000000000000   r9 = 0x00007fe356aa0aa0  r10 = 0x0000000000000008  r11 = 0x000000000000000f  
+r12 = 0x0000000000000000  r13 = 0x00007ffe807195c8  r14 = 0x00007fe356ad1000  r15 = 0x000055ae265cb5c8  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /tmp/redzone-fixtures/asan_null_deref.c:2:12 in null_deref
+==564712==ABORTING

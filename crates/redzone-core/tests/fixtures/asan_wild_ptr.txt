@@ -1,0 +1,18 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==564718==ERROR: AddressSanitizer: SEGV on unknown address 0x00009bd537dd (pc 0x5588ef316898 bp 0x7ffd5e0a0540 sp 0x7ffd5e0a0520 T0)
+==564718==The signal is caused by a READ memory access.
+    #0 0x5588ef316898 in wild_ptr /tmp/redzone-fixtures/asan_wild_ptr.c:2:12
+    #1 0x5588ef3168e8 in main /tmp/redzone-fixtures/asan_wild_ptr.c:6:12
+    #2 0x7fa07c394ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #3 0x7fa07c394d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+    #4 0x5588ef235350 in _start (/tmp/redzone-fixtures/asan_wild_ptr+0x2c350) (BuildId: 2ce542413f1ad0422f1ffc7d01f32715ca143701)
+
+==564718==Register values:
+rax = 0x000000001bd5b7dd  rbx = 0x00007ffd5e0a0678  rcx = 0x00005588ef34e5c8  rdx = 0x00007ffd5e0a0688  
+rdi = 0x00000000deadbeef  rsi = 0x00007ffd5e0a0678  rbp = 0x00007ffd5e0a0540  rsp = 0x00007ffd5e0a0520  
+ r8 = 0x0000000000000000   r9 = 0x00007fa07c6bdaa0  r10 = 0x0000000000000008  r11 = 0x000000000000000f  
+r12 = 0x0000000000000000  r13 = 0x00007ffd5e0a0688  r14 = 0x00007fa07c6ee000  r15 = 0x00005588ef34e5c8  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /tmp/redzone-fixtures/asan_wild_ptr.c:2:12 in wild_ptr
+==564718==ABORTING
